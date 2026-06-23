@@ -1,0 +1,710 @@
+/*
+ * LuxuryOtpModal.css
+ * Ultra-Premium OTP Verification Experience — The Women Company
+ *
+ * Design System:
+ *   Background : #FAF6EF
+ *   Primary    : #C2387F  (Pink Magenta)
+ *   Secondary  : #221B1E  (Deep Espresso)
+ *   Accent     : #F3D9E3  (Soft Blush)
+ *   Border     : #E8E0D8  (Warm Sand)
+ *   Gold       : #C9A86A  (Champagne Gold)
+ *
+ * Fonts  : Playfair Display (headings), Poppins (body)
+ * Import : Google Fonts (ensure index.html or global CSS has the import)
+ */
+
+/* ─────────────────────────────────────────────────────────────
+   0 · Design Tokens
+───────────────────────────────────────────────────────────── */
+.twc-overlay,
+.twc-overlay * {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   1 · Overlay backdrop
+───────────────────────────────────────────────────────────── */
+.twc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(22, 16, 18, 0.55);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+.twc-overlay--in  { animation: twcOverlayIn  0.35s ease forwards; }
+.twc-overlay--out { animation: twcOverlayOut 0.42s ease forwards; }
+
+@keyframes twcOverlayIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes twcOverlayOut { from { opacity: 1; } to { opacity: 0; } }
+
+/* ─────────────────────────────────────────────────────────────
+   2 · Card
+───────────────────────────────────────────────────────────── */
+.twc-card {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  background: #FAF6EF;
+  border-radius: 24px;
+  padding: 52px 44px 44px;
+  text-align: center;
+  overflow: hidden;
+
+  /* Multi-layer luxury shadow */
+  box-shadow:
+    0 2px 4px rgba(34, 27, 30, 0.04),
+    0 8px 16px rgba(34, 27, 30, 0.07),
+    0 20px 40px rgba(34, 27, 30, 0.12),
+    0 40px 80px rgba(34, 27, 30, 0.08),
+    0 0 0 1px rgba(201, 168, 106, 0.12) inset;
+}
+
+.twc-card--in  { animation: twcCardIn  0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.twc-card--out { animation: twcCardOut 0.42s cubic-bezier(0.4, 0, 1, 1) forwards; }
+
+@keyframes twcCardIn {
+  from { opacity: 0; transform: scale(0.88) translateY(20px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);    }
+}
+@keyframes twcCardOut {
+  from { opacity: 1; transform: scale(1)    translateY(0);     }
+  to   { opacity: 0; transform: scale(0.94) translateY(-10px); }
+}
+
+/* Decorative corner radial glow */
+.twc-corner-glow {
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(201, 168, 106, 0.18) 0%,
+    rgba(201, 168, 106, 0.05) 50%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   3 · Close button
+───────────────────────────────────────────────────────────── */
+.twc-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #B0A8A4;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.3s ease;
+}
+.twc-close:hover {
+  background: rgba(34, 27, 30, 0.05);
+  color: #221B1E;
+  transform: rotate(90deg);
+}
+.twc-close:focus-visible {
+  outline: 2px solid #C9A86A;
+  outline-offset: 2px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   4 · Monogram
+───────────────────────────────────────────────────────────── */
+.twc-monogram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(201, 168, 106, 0.08), rgba(201, 168, 106, 0.02));
+  box-shadow: 0 0 0 1px rgba(201, 168, 106, 0.25);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   5 · Security badge
+───────────────────────────────────────────────────────────── */
+.twc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 22px;
+  padding: 5px 14px;
+  border-radius: 100px;
+  border: 1px solid #C9A86A;
+  background: rgba(201, 168, 106, 0.06);
+  color: #A8893E;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   6 · Typography
+───────────────────────────────────────────────────────────── */
+.twc-header { margin-bottom: 36px; }
+
+.twc-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #221B1E;
+  margin: 0 0 18px;
+  letter-spacing: -0.01em;
+}
+
+.twc-subtitle {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: #7A7370;
+  line-height: 1.65;
+  margin: 0 0 20px;
+  max-width: 340px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   7 · Decorative gold rule with diamond centre
+───────────────────────────────────────────────────────────── */
+.twc-gold-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+.twc-gold-rule__line {
+  display: block;
+  height: 1px;
+  width: 48px;
+  background: linear-gradient(90deg, transparent, #C9A86A);
+}
+.twc-gold-rule__line:last-child {
+  background: linear-gradient(90deg, #C9A86A, transparent);
+}
+.twc-gold-rule__diamond {
+  display: block;
+  width: 5px;
+  height: 5px;
+  background: #C9A86A;
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   8 · Phone pill badge
+───────────────────────────────────────────────────────────── */
+.twc-phone-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 18px;
+  border-radius: 100px;
+  border: 1px solid #E8E0D8;
+  background: #FFFFFF;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #221B1E;
+  letter-spacing: 2px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03), 0 0 0 4px rgba(232, 224, 216, 0.3);
+}
+.twc-phone-pill__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #C2387F;
+  box-shadow: 0 0 0 3px rgba(194, 56, 127, 0.15);
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   9 · OTP Input Grid
+───────────────────────────────────────────────────────────── */
+.twc-otp {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.twc-otp__cell {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.twc-otp__cell input {
+  display: block;
+  width: 56px;
+  height: 68px;
+  border: 1.5px solid #E8E0D8;
+  border-radius: 14px;
+  background: #FFFFFF;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #221B1E;
+  caret-color: #C2387F;
+  cursor: pointer;
+
+  /* Inset top-light shimmer for depth */
+  box-shadow:
+    0 1px 3px rgba(0,0,0,0.04) inset,
+    0 -1px 0 rgba(255,255,255,0.8) inset;
+
+  transition:
+    border-color  0.25s ease,
+    background    0.25s ease,
+    transform     0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow    0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Focus state — gold + pink compound ring + float up */
+.twc-otp__cell input:focus,
+.twc-otp__cell--active input {
+  outline: none;
+  border-color: #C9A86A;
+  transform: translateY(-5px);
+  box-shadow:
+    0 12px 24px -8px rgba(201, 168, 106, 0.28),
+    0 0 0 3px rgba(201, 168, 106, 0.14),
+    0 0 0 5px rgba(194, 56, 127, 0.06),
+    0 1px 3px rgba(0,0,0,0.04) inset;
+}
+
+/* Filled state — soft blush tint */
+.twc-otp__cell--filled input {
+  border-color: #C2387F;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF4F8 100%);
+  color: #C2387F;
+}
+
+/* Filled + focused */
+.twc-otp__cell--filled.twc-otp__cell--active input {
+  border-color: #C9A86A;
+}
+
+/* Subtle bottom fill-indicator dot */
+.twc-otp__filled-dot {
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #C2387F;
+  animation: twcDotIn 0.2s ease forwards;
+  pointer-events: none;
+}
+@keyframes twcDotIn { from { transform: translateX(-50%) scale(0); } to { transform: translateX(-50%) scale(1); } }
+
+/* ─────────────────────────────────────────────────────────────
+   10 · Timer Zone
+───────────────────────────────────────────────────────────── */
+.twc-timer-zone {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+/* ── Countdown ── */
+.twc-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.83rem;
+  color: #9A918E;
+  font-weight: 400;
+}
+.twc-countdown strong {
+  font-weight: 700;
+  color: #221B1E;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+.twc-countdown__ring {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* ── Resend ── */
+.twc-resend {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: twcFadeSlideUp 0.4s ease;
+}
+@keyframes twcFadeSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+.twc-resend__prompt {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #9A918E;
+}
+.twc-resend__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: none;
+  padding: 4px 2px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #C2387F;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s ease;
+}
+.twc-resend__btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: currentColor;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.twc-resend__btn:hover::after  { width: 100%; }
+.twc-resend__btn:focus-visible {
+  outline: 2px solid #C2387F;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.twc-resend__btn svg {
+  transition: transform 0.5s ease;
+}
+.twc-resend__btn:hover svg {
+  transform: rotate(360deg);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   11 · Action buttons
+───────────────────────────────────────────────────────────── */
+.twc-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Primary CTA ── */
+.twc-btn-primary {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 58px;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: #FFFFFF;
+
+  background: linear-gradient(135deg, #C2387F 0%, #9A1E60 50%, #7B1348 100%);
+  background-size: 200% auto;
+
+  box-shadow:
+    0 4px 12px rgba(194, 56, 127, 0.2),
+    0 8px 24px rgba(194, 56, 127, 0.15),
+    0 1px 0 rgba(255, 255, 255, 0.12) inset;
+
+  transition:
+    transform     0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow    0.3s ease,
+    background-position 0.4s ease;
+}
+
+/* Shimmer sweep */
+.twc-btn-primary__shimmer {
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0)    0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0)    100%
+  );
+  transform: skewX(-15deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+
+.twc-btn-primary:hover:not(:disabled) {
+  transform: translateY(-3px);
+  background-position: right center;
+  box-shadow:
+    0 8px 20px rgba(194, 56, 127, 0.3),
+    0 16px 40px rgba(194, 56, 127, 0.15);
+}
+.twc-btn-primary:hover:not(:disabled) .twc-btn-primary__shimmer {
+  left: 160%;
+}
+.twc-btn-primary:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+/* Ripple via ::after */
+.twc-btn-primary::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  width: 0;
+  height: 0;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+.twc-btn-primary:active::after {
+  animation: twcRipple 0.5s ease-out;
+}
+@keyframes twcRipple {
+  from { width: 0;    height: 0;    opacity: 1; }
+  to   { width: 250px; height: 250px; opacity: 0; }
+}
+
+/* Disabled state */
+.twc-btn-primary--disabled,
+.twc-btn-primary:disabled {
+  background: #E0DCD9;
+  color: #ADA7A4;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none !important;
+}
+.twc-btn-primary--disabled .twc-btn-primary__shimmer,
+.twc-btn-primary:disabled .twc-btn-primary__shimmer {
+  display: none;
+}
+
+/* Loading spinner inside primary button */
+.twc-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: twcSpin 0.75s linear infinite;
+}
+@keyframes twcSpin { to { transform: rotate(360deg); } }
+
+/* ── Secondary CTA ── */
+.twc-btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 50px;
+  border: 1.5px solid #E8E0D8;
+  border-radius: 16px;
+  background: transparent;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #7A7370;
+  transition:
+    background  0.25s ease,
+    border-color 0.25s ease,
+    color        0.25s ease,
+    box-shadow   0.25s ease;
+}
+.twc-btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: #D1C8BF;
+  color: #221B1E;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+.twc-btn-secondary:focus-visible {
+  outline: 2px solid #C9A86A;
+  outline-offset: 2px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   12 · Success State
+───────────────────────────────────────────────────────────── */
+.twc-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 0 8px;
+  animation: twcFadeSlideUp 0.5s ease;
+}
+
+.twc-success__ring {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 30px;
+}
+
+/* Outer animated gold ring */
+.twc-success__ring-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #C9A86A;
+  animation: twcRingExpand 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  box-shadow: 0 0 0 0 rgba(201, 168, 106, 0.4);
+}
+@keyframes twcRingExpand {
+  from { transform: scale(0.3); opacity: 0; box-shadow: 0 0 0 0 rgba(201, 168, 106, 0.4); }
+  60%  { transform: scale(1.08); opacity: 1; box-shadow: 0 0 0 8px rgba(201, 168, 106, 0.15); }
+  to   { transform: scale(1);   opacity: 1; box-shadow: 0 0 0 12px rgba(201, 168, 106, 0.07); }
+}
+
+/* Inner circle + checkmark */
+.twc-success__ring-inner {
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(201, 168, 106, 0.08), rgba(243, 217, 227, 0.1));
+  border: 1px solid rgba(201, 168, 106, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #C9A86A;
+  animation: twcInnerPop 0.5s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes twcInnerPop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* Animated SVG checkmark stroke */
+.twc-check-path {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: twcCheckDraw 0.55s 0.35s ease forwards;
+}
+@keyframes twcCheckDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+.twc-success__label {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #221B1E;
+  margin: 0 0 10px;
+}
+.twc-success__sub {
+  font-size: 0.875rem;
+  color: #7A7370;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   13 · Mobile Responsiveness
+───────────────────────────────────────────────────────────── */
+@media (max-width: 520px) {
+  .twc-card {
+    padding: 44px 24px 36px;
+    border-radius: 20px;
+  }
+
+  .twc-title {
+    font-size: 1.6rem;
+  }
+
+  .twc-otp {
+    gap: 7px;
+  }
+
+  .twc-otp__cell input {
+    width: 46px;
+    height: 58px;
+    font-size: 1.5rem;
+    border-radius: 12px;
+  }
+
+  .twc-gold-rule__line {
+    width: 32px;
+  }
+
+  .twc-btn-primary {
+    height: 54px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .twc-card {
+    padding: 40px 18px 32px;
+  }
+
+  .twc-otp {
+    gap: 5px;
+  }
+
+  .twc-otp__cell input {
+    width: 42px;
+    height: 52px;
+    font-size: 1.4rem;
+    border-radius: 10px;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   14 · Reduced motion
+───────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .twc-overlay--in,
+  .twc-overlay--out,
+  .twc-card--in,
+  .twc-card--out,
+  .twc-success__ring-outer,
+  .twc-success__ring-inner,
+  .twc-check-path {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .twc-otp__cell input {
+    transition: border-color 0.1s, background 0.1s;
+  }
+}

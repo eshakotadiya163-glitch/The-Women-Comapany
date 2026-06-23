@@ -1,0 +1,647 @@
+/*
+ * Header.css — Luxury Brand Header
+ * The Women Company · Premium Beauty & Wellness
+ *
+ * Architecture:
+ *   .twc-header           — outer shell (sticky, transitions)
+ *   .twc-announcement     — top ribbon
+ *   .twc-brand-block      — centered logo + wordmark identity block
+ *   .twc-nav-row          — bottom nav bar with links + actions
+ *   .twc-mobile-menu      — slide-down drawer on mobile
+ */
+
+/* ─────────────────────────────────────────────────────────────
+   0 · Tokens (scoped to header)
+───────────────────────────────────────────────────────────── */
+.twc-header {
+  --h-bg:       #FAF6EF;
+  --h-border:   #E8E0D8;
+  --h-gold:     #C9A86A;
+  --h-pink:     #C2387F;
+  --h-espresso: #221B1E;
+  --h-muted:    #7A7370;
+  --h-accent:   #F3D9E3;
+
+  --h-font-serif: 'Playfair Display', Georgia, serif;
+  --h-font-sans:  'Poppins', 'Segoe UI', sans-serif;
+
+  --h-transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   1 · Outer shell
+───────────────────────────────────────────────────────────── */
+.twc-header {
+  position: sticky;
+  top: 0;
+  z-index: 9000;
+  width: 100%;
+  background: var(--h-bg);
+
+  /* Mount fade-in */
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.6s ease, transform 0.6s ease,
+              box-shadow var(--h-transition), background var(--h-transition);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.twc-header--mounted {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Scroll elevation */
+.twc-header--scrolled {
+  background: rgba(250, 246, 239, 0.97);
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  box-shadow:
+    0 1px 0 var(--h-border),
+    0 4px 20px rgba(34, 27, 30, 0.06),
+    0 8px 40px rgba(34, 27, 30, 0.03);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   2 · Announcement bar
+───────────────────────────────────────────────────────────── */
+.twc-announcement {
+  width: 100%;
+  background: var(--h-espresso);
+  text-align: center;
+  padding: 7px 16px;
+}
+.twc-announcement p {
+  margin: 0;
+  font-family: var(--h-font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: rgba(250, 246, 239, 0.85);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   3 · Brand Identity Block
+───────────────────────────────────────────────────────────── */
+.twc-brand-block {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid var(--h-border);
+  position: relative;
+}
+
+.twc-brand-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  text-decoration: none;
+  position: relative;
+}
+
+/* Logo */
+.twc-logo-wrap {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  animation: twcLogoFloat 6s ease-in-out infinite;
+  transition: transform var(--h-transition);
+}
+.twc-brand-link:hover .twc-logo-wrap {
+  transform: scale(1.04);
+}
+
+.twc-logo-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 8px rgba(201, 168, 106, 0.2));
+}
+
+@keyframes twcLogoFloat {
+  0%, 100% { transform: translateY(0);    }
+  50%       { transform: translateY(-4px); }
+}
+
+/* Ornamental divider */
+.twc-ornament {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  width: 180px;
+}
+.twc-ornament__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--h-gold));
+}
+.twc-ornament__line:last-child {
+  background: linear-gradient(90deg, var(--h-gold), transparent);
+}
+.twc-ornament__motif {
+  font-size: 0.6rem;
+  color: var(--h-gold);
+  line-height: 1;
+  opacity: 0.8;
+}
+
+/* Brand Name */
+.twc-brand-name {
+  font-family: var(--h-font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--h-espresso);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+  text-decoration: none;
+  transition: color var(--h-transition);
+}
+.twc-brand-link:hover .twc-brand-name {
+  color: #3A2E2A;
+}
+
+/* Tagline */
+.twc-brand-tagline {
+  font-family: var(--h-font-sans);
+  font-size: 0.65rem;
+  font-weight: 400;
+  color: var(--h-gold);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-top: 5px;
+  opacity: 0.85;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   4 · Navigation Row
+───────────────────────────────────────────────────────────── */
+.twc-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 0 5%;
+  height: 50px;
+  position: relative;
+  border-bottom: 1px solid var(--h-border);
+}
+
+/* Nav Links */
+.twc-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  justify-content: center;
+}
+
+.twc-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 20px;
+  height: 50px;
+  font-family: var(--h-font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--h-muted);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color var(--h-transition);
+  white-space: nowrap;
+}
+.twc-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20px;
+  right: 20px;
+  height: 1.5px;
+  background: var(--h-pink);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.twc-nav-link:hover {
+  color: var(--h-espresso);
+}
+.twc-nav-link:hover::after,
+.twc-nav-link--active::after {
+  transform: scaleX(1);
+}
+.twc-nav-link--active {
+  color: var(--h-espresso);
+  font-weight: 600;
+}
+
+/* Between-links pipe separators */
+.twc-nav-links li + li .twc-nav-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 14px;
+  width: 1px;
+  background: var(--h-border);
+}
+
+/* Vertical nav divider */
+.twc-nav-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--h-border);
+  margin: 0 8px;
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   5 · Right Actions
+───────────────────────────────────────────────────────────── */
+.twc-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Generic icon button */
+.twc-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border: none;
+  background: transparent;
+  color: var(--h-muted);
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: color var(--h-transition), background var(--h-transition);
+  font-family: var(--h-font-sans);
+  font-size: 0.8rem;
+}
+.twc-action-btn:hover {
+  color: var(--h-espresso);
+  background: rgba(34, 27, 30, 0.04);
+}
+.twc-action-btn:focus-visible {
+  outline: 2px solid var(--h-gold);
+  outline-offset: 2px;
+}
+
+.twc-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Cart Badge */
+.twc-cart-badge {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  min-width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--h-pink);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+  animation: twcBadgePop 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  box-shadow: 0 2px 6px rgba(194, 56, 127, 0.35);
+}
+@keyframes twcBadgePop {
+  from { transform: scale(0); }
+  60%  { transform: scale(1.2); }
+  to   { transform: scale(1); }
+}
+
+/* Need relative on cart wrapper */
+a.twc-action-btn {
+  position: relative;
+}
+
+/* User block */
+.twc-user-block {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 10px;
+  border-radius: 100px;
+  border: 1px solid var(--h-border);
+  background: rgba(255, 255, 255, 0.6);
+  transition: border-color var(--h-transition), background var(--h-transition);
+}
+.twc-user-block:hover {
+  border-color: var(--h-gold);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.twc-user-btn { font-size: 0.78rem; }
+.twc-user-name {
+  color: var(--h-espresso);
+  font-weight: 500;
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.twc-logout-btn {
+  padding: 4px 5px;
+  color: #9A8E8B;
+}
+.twc-logout-btn:hover {
+  color: #C0392B;
+  background: rgba(192, 57, 43, 0.06);
+}
+
+/* Sign In button */
+.twc-signin-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 18px;
+  border: 1.5px solid var(--h-pink);
+  border-radius: 100px;
+  background: transparent;
+  font-family: var(--h-font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--h-pink);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: background var(--h-transition), color var(--h-transition),
+              box-shadow var(--h-transition), transform var(--h-transition);
+  white-space: nowrap;
+}
+.twc-signin-btn:hover {
+  background: var(--h-pink);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(194, 56, 127, 0.28);
+  transform: translateY(-1px);
+}
+.twc-signin-btn:focus-visible {
+  outline: 2px solid var(--h-gold);
+  outline-offset: 2px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   6 · Hamburger (mobile only)
+───────────────────────────────────────────────────────────── */
+.twc-hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--h-espresso);
+  border-radius: 8px;
+  transition: background var(--h-transition);
+}
+.twc-hamburger:hover {
+  background: rgba(34, 27, 30, 0.05);
+}
+.twc-hamburger:focus-visible {
+  outline: 2px solid var(--h-gold);
+  outline-offset: 2px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   7 · Mobile Menu Drawer
+───────────────────────────────────────────────────────────── */
+.twc-mobile-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--h-bg);
+  border-bottom: 1px solid var(--h-border);
+  box-shadow: 0 12px 32px rgba(34, 27, 30, 0.1);
+  overflow: hidden;
+
+  /* Slide animation */
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity    0.3s ease,
+    transform  0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.twc-mobile-menu--open {
+  max-height: 420px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.twc-mobile-links {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0 12px;
+}
+
+.twc-mobile-link {
+  display: block;
+  width: 100%;
+  padding: 13px 28px;
+  font-family: var(--h-font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--h-muted);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: color var(--h-transition), background var(--h-transition), padding-left var(--h-transition);
+  cursor: pointer;
+  background: none;
+  border: none;
+  text-align: left;
+}
+.twc-mobile-link:hover,
+.twc-mobile-link--active {
+  color: var(--h-espresso);
+  background: rgba(34, 27, 30, 0.03);
+  padding-left: 34px;
+}
+.twc-mobile-link--active {
+  color: var(--h-pink);
+  font-weight: 600;
+}
+
+.twc-mobile-divider {
+  height: 1px;
+  background: var(--h-border);
+  margin: 4px 28px;
+}
+
+.twc-mobile-signin {
+  color: var(--h-pink);
+  font-weight: 600;
+}
+.twc-mobile-logout {
+  color: #9A8E8B;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   8 · Gold base rule
+───────────────────────────────────────────────────────────── */
+.twc-header-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 168, 106, 0.4) 20%,
+    rgba(201, 168, 106, 0.8) 50%,
+    rgba(201, 168, 106, 0.4) 80%,
+    transparent 100%
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────
+   9 · Responsive
+───────────────────────────────────────────────────────────── */
+
+/* Tablet */
+@media (max-width: 900px) {
+  .twc-nav-links {
+    gap: 0;
+  }
+  .twc-nav-link {
+    padding: 0 14px;
+    font-size: 0.76rem;
+  }
+  .twc-brand-name {
+    font-size: 1.3rem;
+    letter-spacing: 0.12em;
+  }
+  .twc-logo-wrap {
+    width: 68px;
+    height: 68px;
+  }
+}
+
+/* Mobile — hide desktop nav, show hamburger */
+@media (max-width: 680px) {
+  .twc-nav-links,
+  .twc-nav-divider {
+    display: none !important;
+  }
+
+  .twc-hamburger {
+    display: flex;
+  }
+
+  .twc-mobile-menu {
+    display: block;
+  }
+
+  .twc-nav-row {
+    justify-content: space-between;
+    padding: 0 4%;
+    height: 48px;
+  }
+
+  .twc-nav-actions {
+    position: static;
+    transform: none;
+  }
+
+  .twc-brand-block {
+    padding: 20px 16px 16px;
+  }
+
+  .twc-brand-name {
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+  }
+
+  .twc-brand-tagline {
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+  }
+
+  .twc-logo-wrap {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 10px;
+  }
+
+  .twc-ornament {
+    width: 140px;
+  }
+
+  .twc-user-name {
+    display: none;
+  }
+
+  .twc-user-block {
+    padding: 3px 6px;
+  }
+
+  .twc-signin-btn {
+    padding: 6px 14px;
+    font-size: 0.74rem;
+  }
+
+  .twc-announcement p {
+    font-size: 0.66rem;
+  }
+}
+
+/* Extra small */
+@media (max-width: 380px) {
+  .twc-brand-name {
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+  }
+  .twc-logo-wrap {
+    width: 50px;
+    height: 50px;
+  }
+  .twc-ornament {
+    width: 110px;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   10 · Reduced motion
+───────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .twc-header,
+  .twc-logo-wrap,
+  .twc-brand-name,
+  .twc-nav-link::after,
+  .twc-signin-btn,
+  .twc-cart-badge {
+    animation: none !important;
+    transition: none !important;
+  }
+  .twc-header--mounted {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+

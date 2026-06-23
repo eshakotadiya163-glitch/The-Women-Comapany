@@ -1,0 +1,9 @@
+{
+  "ignore": [
+    "uploads/*",
+    "node_modules/*",
+    "*.log",
+    ".env"
+  ],
+  "ext": "js,json"
+}

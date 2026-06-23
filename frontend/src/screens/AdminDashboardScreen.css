@@ -1,0 +1,154 @@
+/* मुख्य लेआउट कंटेनर */
+.dashboard-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* हेडर ब्लॉक */
+.dashboard-header-block {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fdfafd;
+  padding: 24px 32px;
+  border-radius: 16px;
+  border: 1px solid #f5edf4;
+  margin-bottom: 30px;
+}
+
+.user-profile-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.avatar-circle {
+  width: 60px;
+  height: 60px;
+  background: #ecdced;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ab339c;
+}
+
+.user-welcome-text h1 {
+  font-size: 1.8rem;
+  margin: 0;
+  color: #1c1c1c;
+}
+
+/* ग्रिड स्ट्रक्चर */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 30px;
+}
+
+/* साइडबार */
+.dashboard-sidebar {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid #f0f0f0;
+  height: fit-content;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu-item {
+  padding: 14px 20px;
+  color: #444444;
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.menu-item:hover, .menu-item.active {
+  background: #f5edf4;
+  color: #ab339c;
+}
+
+/* राइट साइड कंटेंट कार्ड */
+.dashboard-content-card {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 16px;
+  border: 1px solid #f0f0f0;
+}
+
+.luxury-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1c1c1c;
+  margin-bottom: 5px;
+}
+
+.order-underline {
+  width: 60px;
+  height: 3px;
+  background-color: #e54cb9;
+  margin-bottom: 35px;
+}
+
+/* 🔥 यहाँ है जादुई फिक्स जो ओवरलैप होने ही नहीं देगा 🔥 */
+.dashboard-orders-wrapper {
+  display: flex !important;           /* फ्लेक्सबॉक्स का इस्तेमाल */
+  flex-direction: column !important;  /* टेक्स्ट ऊपर और बटन नीचे रहेगा */
+  align-items: flex-start !important; /* दोनों लेफ्ट साइड अलाइन रहेंगे */
+  gap: 25px !important;               /* टेक्स्ट और बटन के बीच 25px का पक्का गैप */
+  margin-top: 20px !important;        /* ऊपर की हेडिंग से दूरी */
+  width: 100% !important;
+}
+
+.no-orders-text {
+  font-size: 1.1rem !important;
+  color: #333333 !important;
+  margin: 0 !important;               /* पुराने सारे गंदे मार्जिन खत्म */
+  padding: 0 !important;
+  display: block !important;
+  line-height: 1.5 !important;
+}
+
+/* स्टार्ट शॉपिंग बटन - नया मजबूत स्टाइल */
+.start-shopping-btn {
+  display: inline-block !important;
+  background-color: #1c1c1c !important; /* डार्क प्रीमियम लुक */
+  color: #ffffff !important;
+  padding: 14px 32px !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+  text-decoration: none !important;
+  transition: all 0.3s ease !important;
+  border: none !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+.start-shopping-btn:hover {
+  background-color: #ab339c !important; /* होवर करने पर गुलाबी थीम */
+  transform: translateY(-2px) !important;
+}
+
+.dash-logout-nav-btn {
+  background: none;
+  border: 1px solid #ffcccb;
+  color: #ef4444;
+  padding: 8px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}

@@ -1,0 +1,186 @@
+.admin-products-manager {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.admin-products-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.add-product-btn {
+  background-color: #d8a08c;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.add-product-btn:hover {
+  background-color: #c08570;
+}
+
+.admin-products-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.admin-products-table th,
+.admin-products-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.admin-products-table th {
+  background-color: #fdfaf6;
+  font-weight: 600;
+  color: #333;
+}
+
+.admin-product-thumb {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.admin-action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-right: 10px;
+  padding: 5px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.admin-action-btn.edit {
+  color: #4CAF50;
+}
+.admin-action-btn.edit:hover {
+  background: rgba(76, 175, 80, 0.1);
+}
+
+.admin-action-btn.delete {
+  color: #f44336;
+}
+.admin-action-btn.delete:hover {
+  background: rgba(244, 67, 54, 0.1);
+}
+
+/* Form Styles */
+.admin-product-form {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.form-group.full-width {
+  grid-column: span 2;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  justify-content: flex-end;
+}
+
+.cancel-btn {
+  background-color: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.save-btn {
+  background-color: #333;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.dynamic-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.dynamic-item {
+  background: #fdfaf6;
+  border: 1px solid #e2d1c3;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dynamic-item button {
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  font-weight: bold;
+}
+.dynamic-item button:hover {
+  color: #d32f2f;
+}
+
+.dynamic-input-row {
+  display: flex;
+  gap: 10px;
+}
+.dynamic-input-row input {
+  flex: 1;
+}
+.dynamic-input-row button {
+  padding: 0 15px;
+  background: #eee;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  border-radius: 4px;
+}

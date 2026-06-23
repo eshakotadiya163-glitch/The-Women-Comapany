@@ -392,14 +392,14 @@
   font-size: 0.95rem;
 }
 
+
+
   .close-filters-btn {
     display: block;
   }
   .mobile-filter-toggle {
     display: flex;
   }
-}
-
 /* Image Hover Zoom Magnifier */
 .zoom-container {
   position: absolute;
